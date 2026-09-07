@@ -1,167 +1,188 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const withBase = (path) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path.replace(/^\//, '')}`;
+
+const proofPoints = [
+    { value: "6", label: "Internships across payments, AI, commerce, insurance, and reinsurance" },
+    { value: "100s", label: "Annual man-hours targeted through AI assistants and automation" },
+    { value: "$135K", label: "Industry sponsorships developed with NUS Fintech Society" },
+    { value: "4.64", label: "NUS Business Analytics GPA out of 5.00" }
+];
+
+const recentFocus = [
+    {
+        kicker: "Most recent",
+        title: "J.P. Morgan CIB",
+        body: "Global Payments Summer Analyst focused on Payment Rails and FX Product, building analytics visibility and AI-assisted commercialization workflows.",
+        meta: "Jun 2026 – Aug 2026"
+    },
+    {
+        kicker: "AI strategy",
+        title: "Airwallex",
+        body: "Designed automation rollouts, citizen-developer sandboxes, and internal AI agents for operational teams across a global fintech unicorn.",
+        meta: "Dec 2025 – May 2026"
+    },
+    {
+        kicker: "Operations analytics",
+        title: "Shopee",
+        body: "Used SQL analysis and UX benchmarking to streamline returns and refunds entry points across regional e-commerce workflows.",
+        meta: "Jun 2025 – Aug 2025"
+    }
+];
+
+const skills = [
+    {
+        title: "Data Analytics",
+        items: ["SQL", "Python", "Power BI", "Tableau", "Looker", "GA4"]
+    },
+    {
+        title: "Product & Engineering",
+        items: ["Vue.js", "Streamlit", "Java", "HTML/CSS/JS", "API integration", "A/B testing"]
+    },
+    {
+        title: "Strategy & Commercial",
+        items: ["FX product commercialization", "Stakeholder management", "Business development", "Revenue optimization", "AI transformation"]
+    }
+];
 ---
 
-<BaseLayout title="Ryan Darius Lim - Portfolio">
-    <header>
-        <div class="container">
-            <div class="header-main">
-                <div class="header-logos">
+<BaseLayout
+    title="Ryan Darius Lim - Payments, AI Strategy & Product Analytics"
+    description="Ryan Darius Lim's portfolio across payments, AI strategy, fintech product analytics, and business operations."
+>
+    <header class="home-hero">
+        <div class="container hero-grid">
+            <section class="hero-copy-block" aria-label="Introduction">
+                <p class="eyebrow">Business Analytics @ NUS / Payments / AI Strategy</p>
+                <h1>Ryan Darius Lim</h1>
+                <p class="hero-statement">
+                    I build analytics products, AI sales workflows, and operating systems for financial technology teams.
+                </p>
+                <p class="hero-copy">
+                    Most recently, I worked with J.P. Morgan CIB Global Payments on payment rails visibility, FX product commercialization, and AI-assisted sales tooling. I like turning messy business problems into dashboards, product experiments, and workflows that people actually use.
+                </p>
+                <div class="hero-actions" aria-label="Primary actions">
+                    <a href={withBase("experience")} class="primary-action">View Experience</a>
+                    <a href={withBase("projects")} class="secondary-action">Explore Projects</a>
+                </div>
+                <div class="institution-strip" aria-label="Affiliations">
                     <img src={withBase("nus-computing.png")} alt="NUS Computing logo" class="school-logo">
                     <img src={withBase("noc.png")} alt="NUS Overseas Colleges logo" class="school-logo">
+                    <span>National University of Singapore / NUS Overseas Colleges Paris alumnus / VP, NUS Fintech Society</span>
                 </div>
-                <div class="header-text">
-                    <h1>Ryan Darius Lim</h1>
-                    <p class="tagline">Fintech | Strategy | Analytics</p>
-                    <p class="university">Business Analytics @ National University of Singapore (School of Computing)<br>NUS Overseas Colleges (Paris) Alumnus<br>Vice President @ NUS Fintech Society</p>
-                </div>
-                <div class="header-photo">
-                    <img src={withBase("MyPhoto.png")} alt="Ryan Darius Lim">
-                </div>
-            </div>
+            </section>
 
-            <div class="contact-boxes">
-                <a href="mailto:ryandarius@u.nus.edu" class="contact-box">
-                    <div class="contact-icon">📧</div>
-                    <div class="contact-text">ryandarius@u.nus.edu OR ryanlim711@gmail.com</div>
-                </a>
-                <a href="https://linkedin.com/in/ryan-darius-lim/" target="_blank" class="contact-box">
-                    <div class="contact-icon"><img src={withBase("linkedin_logo.png")} alt="LinkedIn"></div>
-                    <div class="contact-text">ryan-darius-lim</div>
-                </a>
-                <a href="tel:+6587747874" class="contact-box">
-                    <div class="contact-icon">📱</div>
-                    <div class="contact-text">+65 8774 7874</div>
-                </a>
-            </div>
-
-            <div class="quick-info">
-                <div class="info-item">
-                    <div class="info-value">4.64/5.00</div>
-                    <div class="info-label">GPA</div>
+            <aside class="hero-visual" aria-label="Profile snapshot">
+                <div class="portrait-shell">
+                    <img src={withBase("MyPhoto.png")} alt="Ryan Darius Lim" class="hero-photo">
+                    <div class="hero-current">
+                        <p class="micro-label">Most Recent Role</p>
+                        <strong>J.P. Morgan CIB</strong>
+                        <span>Global Payments Summer Analyst</span>
+                    </div>
                 </div>
-                <div class="info-item">
-                    <div class="info-value">May 2027</div>
-                    <div class="info-label">Expected Graduation</div>
+                <div class="signal-panel">
+                    <div class="signal-row">
+                        <span>Payment Rails</span>
+                        <strong>Dashboard visibility</strong>
+                    </div>
+                    <div class="signal-row">
+                        <span>FX Product</span>
+                        <strong>AI pitch assistant</strong>
+                    </div>
+                    <div class="signal-row">
+                        <span>Sales Pipeline</span>
+                        <strong>Chatbot prototype</strong>
+                    </div>
                 </div>
-                <div class="info-item">
-                    <div class="info-value">🇸🇬</div>
-                    <div class="info-label">Singapore Citizen</div>
-                </div>
-            </div>
-
-            <div class="quick-info" style="margin-top: 15px;">
-                <div class="info-item">
-                    <div class="info-value">🇬🇧</div>
-                    <div class="info-label">English (Native)</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-value">🇨🇳</div>
-                    <div class="info-label">Mandarin Chinese (Professional)</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-value">🇫🇷</div>
-                    <div class="info-label">French (Basic)</div>
-                </div>
-            </div>
+            </aside>
         </div>
     </header>
 
-    <!-- Quick Overview Section -->
-    <div class="section">
+    <section class="section section-tight">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Overview</h2>
-                <p class="section-subtitle">A snapshot of my professional journey</p>
-            </div>
-
-            <div class="experience-grid">
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-details">
-                            <div class="exp-title">Professional Experience</div>
-                            <div class="exp-company">5 Internships across Fintech, AI, E-commerce, Insurance & Reinsurance</div>
-                        </div>
-                    </div>
-                    <div class="exp-content">
-                        <p>From AI startups in Paris to global financial institutions, I've built expertise in product analytics, UX optimization, and business operations across diverse industries.</p>
-                        <a href={withBase("experience")} style="color: #0366d6; font-weight: 600; margin-top: 10px; display: inline-block;">View Full Experience →</a>
-                    </div>
-                </div>
-
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-details">
-                            <div class="exp-title">Projects</div>
-                            <div class="exp-company">Kleep AI, Shopee, NUS Fintech Summit, MealMate</div>
-                        </div>
-                    </div>
-                    <div class="exp-content">
-                        <p>Projects (personal and professional) showcasing my approach to user research, data-driven design decisions, and creating impactful products.</p>
-                        <a href={withBase("projects")} style="color: #0366d6; font-weight: 600; margin-top: 10px; display: inline-block;">View Projects →</a>
-                    </div>
-                </div>
-
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-details">
-                            <div class="exp-title">Leadership</div>
-                            <div class="exp-company">Vice President @ NUS Fintech Society</div>
-                        </div>
-                    </div>
-                    <div class="exp-content">
-                        <p>Leading a 200-member society, winning case competitions (BofA, BCG Emeralds), and receiving the NUS Global Merit Scholarship.</p>
-                        <a href={withBase("leadership")} style="color: #0366d6; font-weight: 600; margin-top: 10px; display: inline-block;">View Leadership →</a>
-                    </div>
-                </div>
+            <div class="stat-grid">
+                {proofPoints.map((point) => (
+                    <article class="stat-card">
+                        <strong>{point.value}</strong>
+                        <span>{point.label}</span>
+                    </article>
+                ))}
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Featured Skills -->
-    <div class="section" style="background: #f8f9fa;">
+    <section class="section">
+        <div class="container">
+            <div class="section-header split-header">
+                <div>
+                    <p class="eyebrow">Recent Focus</p>
+                    <h2 class="section-title">Where I have been building lately</h2>
+                </div>
+                <p class="section-subtitle">Payments, AI adoption, product analytics, and operational decision-making.</p>
+            </div>
+
+            <div class="spotlight-grid">
+                {recentFocus.map((item) => (
+                    <article class="spotlight-card">
+                        <p class="card-kicker">{item.kicker}</p>
+                        <h3>{item.title}</h3>
+                        <p>{item.body}</p>
+                        <span>{item.meta}</span>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-contrast">
+        <div class="container">
+            <div class="section-header split-header">
+                <div>
+                    <p class="eyebrow">Selected Work</p>
+                    <h2 class="section-title">Case studies with product and commercial edge</h2>
+                </div>
+                <a href={withBase("projects")} class="text-link">View all projects</a>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-box">
+                    <div class="feature-title">Kleep AI</div>
+                    <p class="feature-description">Startup website, client UI customization, analytics funnels, and operations automation during NOC Paris.</p>
+                </article>
+                <article class="feature-box">
+                    <div class="feature-title">Shopee Returns & Refunds</div>
+                    <p class="feature-description">SQL-led UX optimization for regional entry points, compensation reduction strategy, and policy rollout support.</p>
+                </article>
+                <article class="feature-box">
+                    <div class="feature-title">NUS Fintech Summit</div>
+                    <p class="feature-description">Conference brand, marketing campaign, and sponsorship strategy for a major student-led fintech event.</p>
+                </article>
+                <article class="feature-box">
+                    <div class="feature-title">MealMate</div>
+                    <p class="feature-description">AI meal planning app combining recipe generation, inventory tracking, and nutrition-aware product flows.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">Core Competencies</h2>
+                <p class="eyebrow">Core Toolkit</p>
+                <h2 class="section-title">How I tend to make myself useful</h2>
             </div>
 
             <div class="skills-grid">
-
-                <div class="skill-category">
-                    <h3>📊 Data Analytics and Visualisation</h3>
-                    <ul>
-                        <li>SQL, Google Analytics 4</li>
-                        <li>Power BI, Tableau, Looker</li>
-                        <li>Python, R, Excel (VBA)</li>
-                    </ul>
-                </div>
-
-                <div class="skill-category">
-                    <h3>💻 Product and Engineering </h3>
-                    <ul>
-                        <li>Frameworks: Vue.js, Streamlit</li>
-                        <li>Java, HTML/CSS/JS</li>
-                        <li>Git & Version Control</li>
-                        <li>API Integration</li>
-                        <li>A/B Testing</li>
-                    </ul>
-                </div>
-
-                <div class="skill-category">
-                    <h3>📦 Strategy and Business</h3>
-                    <ul>
-                        <li>Revenue and cost optimisation</li>
-                        <li>Stakeholder Management</li>
-                        <li>Business Development</li>
-                        <li>Social Media Marketing</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div style="text-align: center; margin-top: 30px;">
-                <a href={withBase("accolades")} style="display: inline-block; background: #0366d6; color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600;">View Accolades →</a>
+                {skills.map((skill) => (
+                    <article class="skill-category">
+                        <h3>{skill.title}</h3>
+                        <ul>
+                            {skill.items.map((item) => <li>{item}</li>)}
+                        </ul>
+                    </article>
+                ))}
             </div>
         </div>
-    </div>
+    </section>
 </BaseLayout>
