@@ -12,7 +12,7 @@ function voicing(frets: string, capo = 0) {
 const loop = [
   { name: 'Em7', notes: voicing('022033', 2), times: 2 },
   { name: 'G', notes: voicing('320033', 2), times: 5 },
-  { name: 'Dsus4', notes: voicing('--0233', 2), times: 6 },
+  { name: 'Dsus4', notes: voicing('--0233', 2), times: 5 },
   { name: 'A7sus4', notes: voicing('-02033', 2), times: 9 },
 ].flatMap(({ name, notes, times }) =>
   Array.from({ length: times }, (_, i) => ({ label: `${name} ${i + 1}/${times}`, notes }))

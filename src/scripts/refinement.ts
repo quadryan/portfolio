@@ -1,4 +1,4 @@
-import { playCue } from './sound';
+import { playCue, staggerMs } from './sound';
 
 const section = document.querySelector<HTMLElement>('#projects')!;
 const board = section.querySelector<HTMLElement>('.board')!;
@@ -13,6 +13,7 @@ const clusters = Array.from(field.querySelectorAll('button'));
 const bins = Array.from(board.querySelectorAll<HTMLButtonElement>('.bin'));
 const dialogs = Array.from(list.querySelectorAll('dialog'));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const touch = matchMedia('(pointer: coarse)');
 let selected = -1;
 let filing = false;
 let completed = 0;
@@ -73,7 +74,8 @@ function digit() {
 }
 
 function boardHint() {
-  return completed === bins.length ? 'All projects unlocked. Select any project to reopen it.' : instructions;
+  if (completed === bins.length) return 'All projects unlocked. Select any project to reopen it.';
+  return touch.matches ? 'Tap a bright group, then its project. Or tap a project directly.' : instructions;
 }
 
 // Reserve a different patch of the same grid for each group, then let CSS
@@ -82,10 +84,11 @@ let lastWidth = 0;
 function layoutField() {
   if (!field.clientWidth || field.clientWidth === lastWidth) return;
   lastWidth = field.clientWidth;
-  const cols = Math.max(10, Math.min(30, Math.floor(lastWidth / 28)));
+  const compact = lastWidth < 620;
+  const cols = compact ? 15 : Math.min(30, Math.floor(lastWidth / 28));
   const across = Math.min(Math.ceil(bins.length / 2), Math.floor(cols / 5)) || 1;
   const bands = Math.ceil(bins.length / across);
-  const rows = Math.max(10, bands * 3);
+  const rows = Math.max(compact ? 9 : 10, bands * 3);
   field.style.setProperty('--cols', String(cols));
   field.style.setProperty('--rows', String(rows));
   clusters.forEach((cluster, i) => {
@@ -105,6 +108,7 @@ function layoutField() {
 }
 
 field.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch') return;
   for (const cluster of clusters) {
     const rect = cluster.getBoundingClientRect();
     const dx = Math.max(rect.left - event.clientX, event.clientX - rect.right, 0);
@@ -124,10 +128,12 @@ function select(index: number) {
     }
   });
   const title = bins[index]?.querySelector('.bin-title')?.textContent;
-  status.textContent = title ? 'Choose ' + title + ' to file the numbers and open the project.' : boardHint();
+  status.textContent = title ? (touch.matches ? 'Tap ' + title + ' to open.' : 'Choose ' + title + ' to file the numbers and open the project.') : boardHint();
 }
 
 async function fileNumbers(cluster: HTMLElement, bin: HTMLElement) {
+  const flightMs = 440;
+  playCue('file', reduced.matches ? 0 : flightMs);
   if (reduced.matches) return;
   const target = bin.getBoundingClientRect();
   const flights = Array.from(cluster.children, (number, index) => {
@@ -138,7 +144,7 @@ async function fileNumbers(cluster: HTMLElement, bin: HTMLElement) {
       { transform: 'scale(1.18)', opacity: 1 },
       { transform: `translate(${x * .3}px, -12px) scale(1.45)`, offset: .22 },
       { transform: `translate(${x}px, ${y}px) scale(.2)`, opacity: 0 },
-    ], { duration: 440, delay: index * 38, easing: 'ease-in', fill: 'forwards' });
+    ], { duration: flightMs, delay: index * staggerMs, easing: 'ease-in', fill: 'forwards' });
   });
   await Promise.allSettled(flights.map(animation => animation.finished));
   flights.forEach(animation => animation.cancel());
@@ -151,12 +157,18 @@ bins.forEach((bin, index) => {
   cluster.addEventListener('click', () => {
     if (filing) return;
     select(selected === index ? -1 : index);
-    if (selected === index) bin.focus({ preventScroll: bin.getBoundingClientRect().bottom <= innerHeight });
+    if (selected === index) {
+      bin.focus({ preventScroll: true });
+      bin.scrollIntoView({ block: 'nearest' });
+    }
   });
   bin.addEventListener('click', async () => {
     if (filing) return;
     if (bin.classList.contains('filed')) return openProject(index);
-    if (selected !== index) return select(index);
+    if (selected !== index) {
+      select(index);
+      if (!touch.matches) return;
+    }
     filing = true;
     mode.disabled = true;
     await fileNumbers(cluster, bin);
