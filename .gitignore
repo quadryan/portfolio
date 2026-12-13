@@ -1,1 +1,5 @@
 node_modules
+dist/
+
+# Private career source documents and working record
+portfolio sources/

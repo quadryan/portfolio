@@ -1,0 +1,240 @@
+---
+import CampGuitar from './CampGuitar.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section id="lift" class="retreat" aria-labelledby="retreat-title">
+  <div id="offsite"></div>
+  <div class="offsite chapter">
+    <div class="landscape">
+      <div class="camp">
+        <img src={base + 'winter-offsite.jpg'} fetchpriority="low" alt="Four blue tents glowing around a small campfire in a snowy forest." />
+        <CampGuitar />
+      </div>
+    </div>
+    <div class="personal">
+      <h2 id="retreat-title">Out of office</h2>
+      <p>You’ll find me playing old songs on guitar or trying to place a road on GeoGuessr. I also enjoy talking about real estate and urban planning.</p>
+      <p>On screen, I’m into <em>Slow Horses</em>, <em>Severance</em>, Marvel, DC and Star Wars. I used to be a big comics fan, too.</p>
+    </div>
+    <div class="lift" aria-hidden="true">
+      <div class="cab" style={`--interior: url("${base}elevator.jpg")`}>
+        <div class="frame"></div>
+        <div class="floor">▲ B4</div>
+        <div class="doors">
+          <div class="left"></div>
+          <div class="right"></div>
+          <div class="reflection"></div>
+        </div>
+      </div>
+      <div class="lobby" style={`--lobby: url("${base}lift-lobby.jpg")`}>
+        <div class="wall"></div>
+        <div class="entrance">
+          <div class="panel"></div>
+          <div class="panel"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { playCue } from '../scripts/sound';
+
+  const retreat = document.querySelector<HTMLElement>('.retreat')!;
+  const stop = retreat.querySelector<HTMLElement>('#offsite')!;
+  const scene = retreat.querySelector<HTMLElement>('.offsite')!;
+  const floor = retreat.querySelector<HTMLElement>('.floor')!;
+  const lobby = retreat.querySelector<HTMLElement>('.lobby')!;
+  const lift = retreat.querySelector<HTMLElement>('.lift')!;
+  const guitar = retreat.querySelector<HTMLButtonElement>('.guitar-player')!;
+  const levels = ['B4', 'B3', 'B2', 'B1', 'G'];
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  function phase(progress: number, start: number, end: number) {
+    const n = clamp((progress - start) / (end - start));
+    return n * n * (3 - 2 * n);
+  }
+  let frame = 0;
+  let previous = -1;
+  let lastScroll = window.scrollY;
+  let descending = false;
+  let armed: 'up' | 'down' | undefined;
+  function ride() {
+    frame = 0;
+    const distance = stop.offsetTop;
+    const progress = distance ? clamp((parseFloat(getComputedStyle(scene).top) - retreat.getBoundingClientRect().top) / distance) : 1;
+    // The lobby can still be visible while the ride is clamped at zero.
+    const scroll = window.scrollY;
+    const returning = scroll === lastScroll ? descending : scroll < lastScroll;
+    lastScroll = scroll;
+    if (previous === progress && (progress !== 0 || descending === returning)) return;
+    descending = returning;
+    lobby.classList.toggle('descending', descending);
+    // Re-arm only after moving clear of the midpoint. Ignore direct page jumps.
+    if (distance && previous >= 0 && Math.abs(progress - previous) < .6) {
+      if ((armed === 'up' && previous < .5 && progress >= .5) ||
+          (armed === 'down' && previous > .5 && progress <= .5)) {
+        playCue('lift');
+        armed = undefined;
+      }
+    }
+    if (progress < .44) armed = 'up';
+    if (progress > .56) armed = 'down';
+    previous = progress;
+    // Tie every phase to the same scroll distance so the ride reverses cleanly.
+    const approach = phase(progress, 0, .30);
+    const entrance = phase(progress, .04, .19);
+    lobby.hidden = progress >= .30;
+    lift.hidden = progress >= .96;
+    guitar.inert = !lift.hidden;
+    scene.style.setProperty('--approach', String(1 + approach * 6.8));
+    scene.style.setProperty('--enter', entrance * 100 + '%');
+    // Light passes down the doors once per floor. Pause at G before opening.
+    const ascent = clamp((progress - .30) / .34);
+    const floors = ascent * (levels.length - 1);
+    const level = Math.floor(floors);
+    const arrived = descending ? ascent === 0 : ascent === 1;
+    const display = (arrived ? '• ' : descending ? '▼ ' : '▲ ') + levels[level];
+    if (floor.textContent !== display) floor.textContent = display;
+    const opening = phase(progress, .68, .83);
+    const exit = phase(progress, .83, .96);
+    scene.style.setProperty('--slide', opening * 100 + '%');
+    scene.style.setProperty('--reflection', (floors % 1) * 140 - 35 + '%');
+    // A slight dip at takeoff and a lift as the car comes to rest.
+    const sway = Math.sin(ascent * 2 * Math.PI);
+    scene.style.setProperty('--sway', sway * .85 + '%');
+    scene.style.setProperty('--zoom', String(1.025 + exit * 1.125));
+    scene.style.setProperty('--outside', String(.95 + exit * .05));
+    scene.style.setProperty('--copy', String(phase(progress, .91, 1)));
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(ride);
+  }
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  addEventListener('pageshow', schedule);
+  new ResizeObserver(schedule).observe(retreat);
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', schedule);
+  retreat.classList.add('active');
+  ride();
+</script>
+
+<style>
+  .retreat { position: relative; }
+  .lift { display: none; }
+  #offsite { position: absolute; top: 0; }
+  .offsite {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    gap: 30px;
+    min-height: calc(100svh - var(--bar));
+    min-height: calc(100dvh - var(--bar));
+    color: #f1fdff;
+    background: #032536;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .landscape { position: absolute; inset: 0; container-type: size; z-index: -2; }
+  /* Crop the photo and the clickable avatar together, keeping the fire in view. */
+  .camp {
+    position: absolute;
+    width: max(100cqw, 100cqh * 1672 / 941);
+    aspect-ratio: 1672 / 941;
+    left: 70%;
+    top: 73%;
+    translate: -70% -73%;
+    transform-origin: 70% 73%;
+    scale: var(--outside, 1);
+  }
+  .camp img { width: 100%; display: block; }
+  .offsite::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #001421b3, transparent 65%); z-index: -1; pointer-events: none; }
+  .personal { max-width: min(46%, 465px); }
+  h2 { margin-bottom: 24px; }
+  @media (max-width: 880px) {
+    .personal { max-width: min(55%, 430px); }
+    .offsite { padding-block: clamp(32px, 6svh, 65px); gap: 20px; }
+    .offsite::before { background: linear-gradient(90deg, #001421dd, #00142191 53%, transparent 65%); }
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .offsite { justify-content: start; padding-bottom: max(40svh, 230px); }
+    .camp { left: max(50%, 100% - 53cqh); }
+    .personal { max-width: 480px; }
+    .offsite::before { background: linear-gradient(#001421ad, #00142188 45%, transparent 64%); }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+    .offsite { padding-block: 24px; gap: 12px; }
+    .personal { max-width: 58%; }
+    h2 { font-size: 36px; margin-bottom: 12px; }
+    .personal p { line-height: 1.4; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .active { --travel: 300svh; }
+    /* Sticky needs real content after the scene. Hold the snowy view briefly
+       after the final frame before the footer starts to scroll into view. */
+    .active::after { content: ''; display: block; height: calc(var(--travel) + 28svh); }
+    .active #offsite { top: var(--travel); }
+    .active .offsite { position: sticky; top: var(--bar); }
+    .active .landscape { inset: -4.5%; }
+    .active .personal { opacity: var(--copy); }
+    .active .lift { display: block; position: absolute; inset: 0; container-type: size; pointer-events: none; }
+    .lobby {
+      position: absolute;
+      width: max(100cqw, 177.69cqh);
+      aspect-ratio: 1672 / 941;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      scale: var(--approach);
+      transform-origin: 50% 55%;
+    }
+    .wall, .panel { position: absolute; inset: 0; background: var(--lobby) center / 100% 100%; }
+    /* Mirror just the illuminated triangle embedded in the lobby photograph. */
+    .lobby.descending::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--lobby) center / 100% 100%;
+      clip-path: inset(28% 48.5% 68.4%);
+      transform-origin: 50% 29.8%;
+      scale: 1 -1;
+    }
+    .wall { clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 34.8%,43.15% 34.8%,43.15% 89.4%,56.8% 89.4%,56.8% 34.8%,0 34.8%); }
+    .entrance { position: absolute; inset: 34.7% 43.15% 10.5% 43.1%; overflow: hidden; }
+    .panel { background-size: 1454.55% 182.48%; }
+    .panel:first-child { right: 49.9%; background-position: 46.28% 76.77%; translate: calc(-1 * var(--enter)) 0; }
+    .panel:last-child { left: 49.99%; background-position: 53.66% 76.77%; translate: var(--enter) 0; }
+    .cab {
+      width: max(100cqw, 134cqh);
+      height: max(100cqh, 48cqw);
+      position: absolute;
+      left: 50%;
+      translate: -50% var(--sway);
+      scale: var(--zoom);
+      transform-origin: 50% 60%;
+      container-type: size;
+    }
+    .frame, .left, .right { position: absolute; inset: 0; background: var(--interior) center / 100% 100%; }
+    .frame { clip-path: polygon(0 0,100% 0,100% 100%,79.85% 100%,79.85% 16.45%,20.3% 16.45%,20.3% 100%,0 100%); }
+    .floor {
+      position: absolute;
+      left: 50.12%;
+      top: 10.1%;
+      translate: -50% -50%;
+      font: bold min(2.9cqh, 2cqw) var(--mono);
+      color: #ffbb79;
+      text-shadow: 0 0 9px #ff7d31;
+      white-space: nowrap;
+    }
+    .doors { position: absolute; inset: 16.4% 20.1% 0 20.24%; overflow: hidden; }
+    .left, .right { background-size: 335.23% 119.62%; }
+    .left { right: 49.8%; background-position: 28.85% bottom; translate: calc(-1 * var(--slide)) 0; }
+    .right { left: 50.1%; background-position: 71.5% bottom; translate: var(--slide) 0; }
+    .reflection {
+      position: absolute;
+      inset: 0;
+      translate: 0 var(--reflection);
+      background: linear-gradient(#d8f4ff00, #d8f4ff88 14%, #d8f4ff00 30%);
+      opacity: .5;
+    }
+  }
+</style>

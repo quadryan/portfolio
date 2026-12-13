@@ -1,188 +1,130 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-const withBase = (path) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path.replace(/^\//, '')}`;
+import Globe from '../components/Globe.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Retreat from '../components/Retreat.astro';
+import '../styles/office.css';
 
-const proofPoints = [
-    { value: "6", label: "Internships across payments, AI, commerce, insurance, and reinsurance" },
-    { value: "100s", label: "Annual man-hours targeted through AI assistants and automation" },
-    { value: "$135K", label: "Industry sponsorships developed with NUS Fintech Society" },
-    { value: "4.64", label: "NUS Business Analytics GPA out of 5.00" }
-];
-
-const recentFocus = [
-    {
-        kicker: "Most recent",
-        title: "J.P. Morgan CIB",
-        body: "Global Payments Summer Analyst focused on Payment Rails and FX Product, building analytics visibility and AI-assisted commercialization workflows.",
-        meta: "Jun 2026 – Aug 2026"
-    },
-    {
-        kicker: "AI strategy",
-        title: "Airwallex",
-        body: "Designed automation rollouts, citizen-developer sandboxes, and internal AI agents for operational teams across a global fintech unicorn.",
-        meta: "Dec 2025 – May 2026"
-    },
-    {
-        kicker: "Operations analytics",
-        title: "Shopee",
-        body: "Used SQL analysis and UX benchmarking to streamline returns and refunds entry points across regional e-commerce workflows.",
-        meta: "Jun 2025 – Aug 2025"
-    }
-];
-
-const skills = [
-    {
-        title: "Data Analytics",
-        items: ["SQL", "Python", "Power BI", "Tableau", "Looker", "GA4"]
-    },
-    {
-        title: "Product & Engineering",
-        items: ["Vue.js", "Streamlit", "Java", "HTML/CSS/JS", "API integration", "A/B testing"]
-    },
-    {
-        title: "Strategy & Commercial",
-        items: ["FX product commercialization", "Stakeholder management", "Business development", "Revenue optimization", "AI transformation"]
-    }
-];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-
-<BaseLayout
-    title="Ryan Darius Lim - Payments, AI Strategy & Product Analytics"
-    description="Ryan Darius Lim's portfolio across payments, AI strategy, fintech product analytics, and business operations."
->
-    <header class="home-hero">
-        <div class="container hero-grid">
-            <section class="hero-copy-block" aria-label="Introduction">
-                <p class="eyebrow">Business Analytics @ NUS / Payments / AI Strategy</p>
-                <h1>Ryan Darius Lim</h1>
-                <p class="hero-statement">
-                    I build analytics products, AI sales workflows, and operating systems for financial technology teams.
-                </p>
-                <p class="hero-copy">
-                    Most recently, I worked with J.P. Morgan CIB Global Payments on payment rails visibility, FX product commercialization, and AI-assisted sales tooling. I like turning messy business problems into dashboards, product experiments, and workflows that people actually use.
-                </p>
-                <div class="hero-actions" aria-label="Primary actions">
-                    <a href={withBase("experience")} class="primary-action">View Experience</a>
-                    <a href={withBase("projects")} class="secondary-action">Explore Projects</a>
-                </div>
-                <div class="institution-strip" aria-label="Affiliations">
-                    <img src={withBase("nus-computing.png")} alt="NUS Computing logo" class="school-logo">
-                    <img src={withBase("noc.png")} alt="NUS Overseas Colleges logo" class="school-logo">
-                    <span>National University of Singapore / NUS Overseas Colleges Paris alumnus / VP, NUS Fintech Society</span>
-                </div>
-            </section>
-
-            <aside class="hero-visual" aria-label="Profile snapshot">
-                <div class="portrait-shell">
-                    <img src={withBase("MyPhoto.png")} alt="Ryan Darius Lim" class="hero-photo">
-                    <div class="hero-current">
-                        <p class="micro-label">Most Recent Role</p>
-                        <strong>J.P. Morgan CIB</strong>
-                        <span>Global Payments Summer Analyst</span>
-                    </div>
-                </div>
-                <div class="signal-panel">
-                    <div class="signal-row">
-                        <span>Payment Rails</span>
-                        <strong>Dashboard visibility</strong>
-                    </div>
-                    <div class="signal-row">
-                        <span>FX Product</span>
-                        <strong>AI pitch assistant</strong>
-                    </div>
-                    <div class="signal-row">
-                        <span>Sales Pipeline</span>
-                        <strong>Chatbot prototype</strong>
-                    </div>
-                </div>
-            </aside>
-        </div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ryan Darius Lim — Personal Portfolio</title>
+    <meta name="description" content="Explore Ryan Darius Lim’s work in payments, AI strategy and product analytics, from Singapore to Paris." />
+  </head>
+  <body id="top">
+    <a class="skip" href="#experience">Skip to experience</a>
+    <header class="mast">
+      <a class="brand" href="#top"><Globe />Ryan Darius Lim</a>
+      <button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Mute sound" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+          <path class="silent" d="M16 9l6 6m-6 0 6-6"/>
+        </svg>
+      </button>
+      <button class="menu" aria-controls="directory" aria-expanded="false">Menu</button>
+      <nav id="directory" aria-label="Portfolio">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#offsite">Out of office</a>
+        <a class="contact-tab" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
     </header>
-
-    <section class="section section-tight">
-        <div class="container">
-            <div class="stat-grid">
-                {proofPoints.map((point) => (
-                    <article class="stat-card">
-                        <strong>{point.value}</strong>
-                        <span>{point.label}</span>
-                    </article>
-                ))}
+    <main>
+      <section class="arrival" aria-labelledby="welcome">
+        <div class="viewport">
+          <div class="desk">
+            <picture>
+              <source media="(max-aspect-ratio: 1/1)" srcset={base + 'office-portrait.jpg'} />
+              <img src={base + 'office-arrival.jpg'} alt="" fetchpriority="high" />
+            </picture>
+            <div class="glass">
+              <div class="digits" aria-hidden="true"></div>
+              <div class="greeting">
+                <div class="insignia" aria-hidden="true"><Globe /><span>RDL</span></div>
+                <h1 id="welcome">Your arrival is<br/>appreciated.</h1>
+                <p>Please enjoy this carefully prepared<br/> introduction to Ryan.</p>
+                <a class="proceed" href="#experience">Proceed <span aria-hidden="true">↓</span></a>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
+      </section>
+      <Experience />
+      <Projects />
+      <Retreat />
+    </main>
+    <footer id="contact">
+      <h2>Get in touch</h2>
+      <div class="links">
+        <a href="mailto:ryandarius@u.nus.edu">Email Ryan ↗</a>
+        <a href="https://linkedin.com/in/ryan-darius-lim/">LinkedIn ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu')!;
+      const nav = document.querySelector('nav')!;
+      function setMenu(open: boolean) {
+        menu.setAttribute('aria-expanded', String(open));
+        menu.textContent = open ? 'Close' : 'Menu';
+      }
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (event.target instanceof Element && !event.target.closest('.mast')) setMenu(false);
+      });
 
-    <section class="section">
-        <div class="container">
-            <div class="section-header split-header">
-                <div>
-                    <p class="eyebrow">Recent Focus</p>
-                    <h2 class="section-title">Where I have been building lately</h2>
-                </div>
-                <p class="section-subtitle">Payments, AI adoption, product analytics, and operational decision-making.</p>
-            </div>
-
-            <div class="spotlight-grid">
-                {recentFocus.map((item) => (
-                    <article class="spotlight-card">
-                        <p class="card-kicker">{item.kicker}</p>
-                        <h3>{item.title}</h3>
-                        <p>{item.body}</p>
-                        <span>{item.meta}</span>
-                    </article>
-                ))}
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-contrast">
-        <div class="container">
-            <div class="section-header split-header">
-                <div>
-                    <p class="eyebrow">Selected Work</p>
-                    <h2 class="section-title">Case studies with product and commercial edge</h2>
-                </div>
-                <a href={withBase("projects")} class="text-link">View all projects</a>
-            </div>
-
-            <div class="feature-grid">
-                <article class="feature-box">
-                    <div class="feature-title">Kleep AI</div>
-                    <p class="feature-description">Startup website, client UI customization, analytics funnels, and operations automation during NOC Paris.</p>
-                </article>
-                <article class="feature-box">
-                    <div class="feature-title">Shopee Returns & Refunds</div>
-                    <p class="feature-description">SQL-led UX optimization for regional entry points, compensation reduction strategy, and policy rollout support.</p>
-                </article>
-                <article class="feature-box">
-                    <div class="feature-title">NUS Fintech Summit</div>
-                    <p class="feature-description">Conference brand, marketing campaign, and sponsorship strategy for a major student-led fintech event.</p>
-                </article>
-                <article class="feature-box">
-                    <div class="feature-title">MealMate</div>
-                    <p class="feature-description">AI meal planning app combining recipe generation, inventory tracking, and nutrition-aware product flows.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <p class="eyebrow">Core Toolkit</p>
-                <h2 class="section-title">How I tend to make myself useful</h2>
-            </div>
-
-            <div class="skills-grid">
-                {skills.map((skill) => (
-                    <article class="skill-category">
-                        <h3>{skill.title}</h3>
-                        <ul>
-                            {skill.items.map((item) => <li>{item}</li>)}
-                        </ul>
-                    </article>
-                ))}
-            </div>
-        </div>
-    </section>
-</BaseLayout>
+      const arrival = document.querySelector<HTMLElement>('.arrival')!;
+      const desk = document.querySelector<HTMLElement>('.desk')!;
+      const greeting = document.querySelector<HTMLElement>('.greeting')!;
+      const digits = document.querySelector<HTMLElement>('.digits')!;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      function populateScreen() {
+        const cells = document.createDocumentFragment();
+        for (let i = 0; i < 18 * 12; i++) {
+          const digit = document.createElement('span');
+          digit.textContent = String(Math.floor(Math.random() * 10));
+          digit.style.animationDelay = -Math.random() * 6 + 's';
+          cells.append(digit);
+        }
+        digits.append(cells);
+      }
+      let frame = 0;
+      let previous = -1;
+      function draw() {
+        frame = 0;
+        const distance = arrival.offsetHeight - arrival.firstElementChild!.clientHeight;
+        const progress = reduce.matches || distance <= 0 ? 0 : Math.min(1, Math.max(0, scrollY / distance));
+        if (progress === previous) return;
+        previous = progress;
+        if (progress > 0 && progress < 1 && !digits.childElementCount) populateScreen();
+        const blend = progress * progress * (3 - 2 * progress);
+        desk.style.transform = 'scale(' + (1 + blend * 2.9) + ')';
+        greeting.style.opacity = String(1 - progress * 3);
+        greeting.style.pointerEvents = progress >= 0.33 ? 'none' : '';
+        digits.classList.toggle('floating', progress > 0.2 && progress < 1);
+        digits.style.opacity = String((progress - 0.25) * 6);
+        desk.style.opacity = String((1 - progress) * 3);
+      }
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(draw);
+      }
+      addEventListener('scroll', schedule, { passive: true });
+      addEventListener('resize', schedule);
+      reduce.addEventListener('change', schedule);
+      document.documentElement.classList.add('enhanced');
+      draw();
+    </script>
+  </body>
+</html>

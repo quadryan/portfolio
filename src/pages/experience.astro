@@ -9,7 +9,9 @@ const experiences = [
         dates: "Jun 2026 – Aug 2026",
         location: "Payment Rails and FX Product",
         badge: "Most Recent",
-        logoText: "J.P. Morgan",
+        logo: "jpmorgan-chase-logo-business-bank.jpg",
+        logoAlt: "J.P. Morgan Chase logo",
+        logoClass: "wide-logo",
         companyInfo: "Worked across Global Payments product priorities, combining payment rails visibility, FX product commercialization, and AI-assisted sales workflows.",
         bullets: [
             "Built an analytics dashboard providing visibility for three levels of stakeholders in build and enhancement product requests.",
@@ -68,7 +70,7 @@ const experiences = [
         companyInfo: "Munich Re is one of the world's largest reinsurance companies, providing global risk solutions and insurance-related financial services.",
         bullets: [
             "Designed and executed an analytics system from data input to visualisation through Power BI dashboards built from scratch.",
-            "Programmed Excel macros with VBA to automate underwriting data updates, saving up to 100 man-hours a month.",
+            "Programmed Excel macros with VBA to automate underwriting data updates, saving up to 100 man-hours a year.",
             "Analysed natural catastrophe and macroeconomic trends in ASEAN, visualising them into slides for upper management."
         ]
     },
@@ -111,7 +113,7 @@ const experiences = [
                     <article class:list={["experience-card", "timeline-card", experience.badge && "featured"]}>
                         <div class="exp-header">
                             {experience.logo ? (
-                                <img src={withBase(experience.logo)} alt={experience.logoAlt} class="company-logo">
+                                <img src={withBase(experience.logo)} alt={experience.logoAlt} class:list={["company-logo", experience.logoClass]}>
                             ) : (
                                 <div class="company-logo wordmark-logo" role="img" aria-label={`${experience.company} logo`}>
                                     {experience.logoText}

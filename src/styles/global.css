@@ -143,8 +143,8 @@ main {
 
 .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.72fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.58fr);
+    gap: 36px;
     align-items: center;
 }
 
@@ -267,17 +267,27 @@ h1 {
 
 .hero-visual {
     display: grid;
-    gap: 16px;
+    gap: 14px;
+    justify-self: end;
+    width: min(100%, 380px);
 }
 
-.portrait-shell {
+.hero-visual.compact {
+    align-self: center;
+}
+
+.portrait-shell,
+.role-logo-card {
     position: relative;
-    min-height: 480px;
     border: 1px solid var(--line);
     border-radius: 8px;
     overflow: hidden;
-    background: #e9efed;
     box-shadow: var(--shadow);
+}
+
+.portrait-shell {
+    min-height: 480px;
+    background: #e9efed;
 }
 
 .hero-photo {
@@ -316,6 +326,34 @@ h1 {
     margin-top: 4px;
 }
 
+.role-logo-card {
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.jpm-logo-image {
+    display: block;
+    width: min(100%, 260px);
+    height: auto;
+    margin: 8px 0 22px;
+    mix-blend-mode: multiply;
+}
+
+.role-logo-card strong,
+.role-logo-card span {
+    display: block;
+}
+
+.role-logo-card strong {
+    font-size: 1.18rem;
+    line-height: 1.25;
+}
+
+.role-logo-card span {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
 .signal-panel {
     border: 1px solid var(--line);
     border-radius: 8px;
@@ -325,10 +363,10 @@ h1 {
 
 .signal-row {
     display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 14px;
+    grid-template-columns: 105px 1fr;
+    gap: 12px;
     align-items: center;
-    padding: 15px 18px;
+    padding: 12px 14px;
     border-bottom: 1px solid var(--line);
 }
 
@@ -343,7 +381,7 @@ h1 {
 
 .signal-row strong {
     color: var(--ink);
-    font-size: 0.98rem;
+    font-size: 0.93rem;
 }
 
 .section {
@@ -653,6 +691,10 @@ h1 {
     border-radius: 8px;
     background: white;
     padding: 9px;
+}
+
+.company-logo.wide-logo {
+    width: 132px;
 }
 
 .wordmark-logo {

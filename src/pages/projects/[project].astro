@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  const paths = ['nus-fintech-society', 'ai-psychosis-monitoring-layer', 'fakedet', 'pdfriend'];
+  return projects.filter(project => paths.includes(project.path)).map(project => ({
+    params: { project: project.path },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout title={`${project.title} - Ryan Darius Lim`}>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h1>{project.title}</h1>
+        <p>{project.category}</p>
+      </div>
+      <div class="experience-card">
+        <p>{project.detail}</p>
+        <p>{project.tools}</p>
+        {'externalUrl' in project && <p><a href={project.externalUrl} target="_blank" rel="noopener noreferrer">{project.externalLabel} ↗</a></p>}
+        {project.path === 'nus-fintech-society' && <p><a href={base + 'projects/fintech-summit/'}>Read about NUS Fintech Summit 2025 ↗</a></p>}
+      </div>
+      <p><a href={base + '#projects'}>← Back to projects and competitions</a></p>
+    </div>
+  </section>
+</BaseLayout>

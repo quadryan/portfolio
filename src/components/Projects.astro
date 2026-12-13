@@ -1,0 +1,204 @@
+---
+import { projects } from '../data/portfolio';
+import Globe from './Globe.astro';
+import ProjectCompletion from './ProjectCompletion.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section id="projects" class="terminal chapter" aria-labelledby="projects-heading">
+  <div class="terminal-bar">
+    <h2 id="projects-heading">Projects &amp; Competitions</h2>
+    <div class="progress"><span>0% complete</span><div class="segments"></div></div>
+    <Globe />
+  </div>
+  <div class="instructions">
+    <p role="status">Select a group of bright numbers, then choose the highlighted project.</p>
+    <button class="mode">Browse list</button>
+  </div>
+  <div class="board" hidden>
+    <div class="display">
+      <div class="field">
+        {projects.map(project => (
+          <button class="cluster" aria-label={'Select numbers for ' + project.title} aria-pressed="false"></button>
+        ))}
+      </div>
+      <ProjectCompletion />
+    </div>
+    <div class="bins">
+      {projects.map(project => (
+        <button class="bin" aria-haspopup="dialog">
+          <span class="bin-title">{project.title}</span>
+          <span class="meter">0%</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="project-list">
+    {projects.map(project => (
+      <article>
+        <a class="project-link" href={base + 'projects/' + project.path + '/'} aria-haspopup="dialog">
+          <span class="category">{project.category}</span>
+          <h3>{project.title}</h3>
+          <p>{project.copy}</p>
+          <span class="open" aria-hidden="true">↗</span>
+        </a>
+        <dialog aria-labelledby={project.path}>
+          <form method="dialog"><button aria-label="Close project">Close ×</button></form>
+          <div class="brief">
+            <p class="category">{project.category}</p>
+            <h3 id={project.path}>{project.title}</h3>
+            <p>{project.detail}</p>
+            <p class="tools">{project.tools}</p>
+            {project.path === 'competitions' && <p><a href={base + 'projects/competitions/'}>Explore the competitions ↗</a></p>}
+            {'externalUrl' in project && <p><a href={project.externalUrl} target="_blank" rel="noopener noreferrer">{project.externalLabel} ↗</a></p>}
+            {'image' in project && <img loading="lazy" src={base + project.image} alt={project.alt} width={project.width} height={project.height} />}
+          </div>
+        </dialog>
+      </article>
+    ))}
+  </div>
+  <a class="inline" href="#lift">Leave the office ↓</a>
+</section>
+
+<script>
+  import '../scripts/refinement';
+</script>
+
+<style>
+  #projects {
+    padding-block: clamp(44px, 7svh, 95px);
+    background: radial-gradient(ellipse at 50% 40%, #0c3043, #061824 78%);
+    text-align: center;
+  }
+  .terminal-bar { border-block: 3px double; gap: 24px; text-transform: none; }
+  h2 { font: 500 clamp(20px, 2.3vw, 34px) var(--mono); letter-spacing: -.055em; text-align: left; }
+  .progress { display: none; margin-left: auto; align-items: center; gap: 16px; font-size: clamp(13px,1.45vw,21px); letter-spacing: -.04em; }
+  .playing .progress { display: flex; }
+  .segments { width: clamp(130px, 21vw, 320px); border: 1px solid; padding: 3px; }
+  .segments::before {
+    content: '';
+    display: block;
+    height: 15px;
+    background: repeating-linear-gradient(to right, var(--cyan) 0 5px, transparent 5px 7px);
+    clip-path: inset(0 calc(100% - var(--fill, 0%)) 0 0);
+  }
+  .instructions { display: none; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; }
+  .ready .instructions { display: flex; }
+  .instructions p { font-size: 15px; text-align: left; color: #cfedf6; }
+  .mode { font: 14px var(--mono); text-decoration: underline; text-underline-offset: 5px; white-space: nowrap; padding-block: 10px; }
+  .bins { display: flex; flex-wrap: wrap; gap: 14px 12px; margin-top: 16px; }
+  .display { position: relative; }
+  .field[aria-hidden="true"]:not(:has(+ .rolling)) { visibility: hidden; }
+  .field {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    grid-template-rows: repeat(var(--rows), 1fr);
+    height: max(calc(var(--rows) * 24px), min(40svh, 470px));
+    border-block: 3px double;
+    font: 500 clamp(13px, 1vw, 17px)/1 var(--mono);
+    text-shadow: 0 0 6px #4bc9ff80;
+    user-select: none;
+  }
+  .field :global(span) {
+    display: grid;
+    place-items: center;
+    opacity: .68;
+    pointer-events: none;
+  }
+  .cluster {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr 1fr;
+    font-size: 1.42em;
+    color: #aff5ff;
+    text-shadow: inherit;
+    z-index: 1;
+  }
+  .cluster :global(span) { opacity: 1; }
+  .cluster:is(:hover, :focus-visible, [aria-pressed="true"], .near) {
+    color: #edffff;
+    text-shadow: 0 0 10px #70dfff;
+  }
+  .cluster[aria-pressed="true"] { outline: 1px solid; background: #92f5ff12; }
+  .cluster:disabled { visibility: hidden; }
+  .bin {
+    display: grid;
+    position: relative;
+    flex: 1 0 130px;
+    min-width: 0;
+    grid-template-rows: 1fr auto;
+    border: 1px solid;
+    font: 500 clamp(14px, 1.12vw, 18px) var(--mono);
+  }
+  .bin::before, .bin::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    width: 25%;
+    height: 3px;
+    border: 1px solid var(--cyan);
+    transform: rotate(0);
+    opacity: 0;
+  }
+  .bin::before { left: 0; transform-origin: left; }
+  .bin::after { right: 0; transform-origin: right; }
+  .bin.selected::before { transform: rotate(-128deg); opacity: 1; }
+  .bin.selected::after { transform: rotate(128deg); opacity: 1; }
+  .bin-title { display: grid; place-items: center; padding: 10px 5px; text-wrap: balance; overflow-wrap: anywhere; }
+  .meter { padding: 5px 10px; border-top: 1px solid; font-size: 13px; text-align: left; }
+  .bin:hover, .filed .meter { background: #a1edff20; }
+  .bin.selected { color: #062335; background: var(--cyan); box-shadow: 0 0 18px #81ecff40; }
+  .filed .meter { background: var(--cyan); color: var(--screen); }
+  .project-list { margin-top: 14px; text-align: left; }
+  .playing .project-list { border: none; margin: 0; }
+  .project-link { border-color: #9eefff60; }
+  dialog { text-align: left; cursor: auto; }
+  .brief a { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 1110px) {
+    .bin { flex-basis: 21%; font-size: 14px; }
+    .bin-title { min-height: 3.4em; padding: 6px; }
+  }
+  @media (max-width: 720px) {
+    #projects { padding-block: 32px; }
+    .field { height: max(calc(var(--rows) * 23px), 34svh); font-size: 12px; }
+    .bin { flex-basis: 42%; font-size: 13px; }
+    .bin-title { min-height: 0; }
+    .meter { font-size: 12px; padding: 3px 6px; }
+    .bins { gap: 10px; }
+    .bin::before, .bin::after { width: 13px; }
+    .terminal-bar { gap: 8px; }
+    .terminal-bar :global(.globe), .segments { display: none; }
+    .progress { white-space: nowrap; }
+    .instructions { gap: 12px; }
+    .instructions p, .mode { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bin::before, .bin::after { transition: transform .26s, opacity .26s; }
+    .segments::before { transition: clip-path .35s; }
+    .field :global(span) {
+      animation: drift 4.2s ease-in-out infinite alternate;
+      animation-delay: var(--delay);
+    }
+    .cluster :global(span) { animation-duration: 2.2s; }
+    .cluster:is(.near, :hover, :focus-visible) :global(span) {
+      animation: tremble .32s ease-in-out infinite alternate;
+      animation-delay: var(--delay);
+    }
+    .cluster[aria-pressed="true"] :global(span) { animation: none; scale: 1.16; }
+    .field :global(span) { animation-play-state: paused; }
+    .onscreen .field :global(span) { animation-play-state: running; }
+    .field[aria-hidden="true"] :global(span) { animation: none; }
+    .field { transition: opacity .55s ease, transform .7s ease; }
+    .ready:not(.onscreen) .field { opacity: 0; transform: translateY(-38px); }
+    @keyframes drift {
+      from { translate: -1px -3px; }
+      to { translate: 2px 3px; }
+    }
+    @keyframes tremble {
+      0% { transform: translate(-2px, 2px) scale(1.14); }
+      45% { transform: translate(2px, -2px) scale(1.5); }
+      100% { transform: translate(-1px, -3px) scale(1.25); }
+    }
+  }
+</style>

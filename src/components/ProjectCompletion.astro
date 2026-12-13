@@ -1,0 +1,149 @@
+---
+import { Image } from 'astro:assets';
+import kier from '../assets/kier-eagan.png';
+---
+<div class="completion" hidden>
+  <div class="salute">
+    <svg class="land" viewBox="0 0 800 220" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+      <defs>
+        <path id="cloud" d="M0 15h12v-5h20V5h8V0h24v4h9v6h18v5h15v4H0Z"/>
+      </defs>
+      <g fill="#fff4df" opacity=".74">
+        <use href="#cloud" x="20" y="45"/>
+        <use href="#cloud" x="350" y="20"/>
+        <use href="#cloud" x="670" y="36"/>
+      </g>
+      <path fill="#b9a6b5" d="M0 143L92 113 216 178 298 132 460 185 505 166 575 178 686 140 725 154 800 119V220H0Z"/>
+      <path fill="#fff1de" d="M38 131L92 113 135 136 93 124 99 134 74 125ZM610 166L686 140 725 154 690 148 671 158 674 151Z"/>
+      <path fill="#916780" d="M0 145L83 171 155 152 340 195 385 184 449 198 557 180 604 191 670 166 703 177 800 137V220H0Z"/>
+      <path fill="#f9d8bc" d="M240 194L434 201 545 190 606 195 780 172V220H200Z"/>
+      <path fill="#503d62" d="M0 158L125 170 250 213 376 210 537 220 800 163V220H0Z"/>
+    </svg>
+    <Image src={kier} width={360} quality={92} loading="eager" fetchpriority="low" alt="Pixel portrait of a bearded man with his hands over his heart" />
+    <div class="message" role="status">
+      <h3>Congratulations!</h3>
+      <p>Your diligence is appreciated.</p>
+      <div class="signature">Ryan Darius Lim</div>
+    </div>
+  </div>
+  <div class="quota" aria-hidden="true">100%</div>
+  <div class="confetti" aria-hidden="true">
+    {Array.from({ length: 68 }, (_, i) => (
+      <i style={`--x:${(i * 47) % 107 - 53}cqw;--y:${(i * 19) % 66 + 13}cqh;--delay:${(i * 13) % 33 / 100}s`} />
+    ))}
+  </div>
+  <button type="button" class="replay" aria-label="Replay congratulations">↻ Replay</button>
+</div>
+
+<style>
+  .completion {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    overflow: hidden;
+    border-block: 3px double;
+    isolation: isolate;
+  }
+  .completion::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(transparent 0 2px, #04163018 2px 3px);
+    box-shadow: inset 0 0 40px #2c1f5344;
+    pointer-events: none;
+  }
+  .salute, .land, .confetti { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .salute { background: linear-gradient(#faad83, #ffdebb 41%, #cfd9e5 72%, #ecc5b5); }
+  .land { width: 110%; }
+  img {
+    position: absolute;
+    bottom: -2%;
+    left: 26%;
+    translate: -50% 0;
+    width: min(44cqw, 98cqh);
+    height: auto;
+    image-rendering: pixelated;
+  }
+  .message {
+    position: absolute;
+    top: 45%;
+    left: 67%;
+    translate: -50% -50%;
+    width: 59%;
+    color: #132846;
+    text-shadow: 0 1px #fff6e7;
+  }
+  h3 { font: 400 min(6.9cqw, 19cqh)/1.1 var(--serif); letter-spacing: -.055em; }
+  .message p { margin: 3cqh auto; font: 500 clamp(13px, 1.55cqw, 20px)/1.3 var(--mono); }
+  .signature { font: italic clamp(18px, 2.4cqw, 32px) var(--serif); }
+  .replay {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    padding: 9px 14px;
+    font: 13px var(--mono);
+    color: #fff7e9;
+    background: #10253f;
+    z-index: 1;
+  }
+  .replay:hover { text-decoration: underline; }
+  .quota, .confetti { display: none; }
+  @container (aspect-ratio < 2/1) {
+    .message { top: 24%; left: 50%; width: 100%; }
+    h3 { font-size: min(11.5cqw, 16cqh); }
+    .message p { margin: 1.7cqh auto; font-size: clamp(12px, 3.8cqw, 16px); }
+    .signature { font-size: 18px; }
+    img { left: 46%; width: min(65cqw, 57cqh); }
+    .replay { font-size: 12px; bottom: 8px; right: 8px; padding: 10px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rolling .quota {
+      display: block;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      translate: -50% -50%;
+      background: #061927ee;
+      padding: 3cqh 8cqw;
+      border: 4px double;
+      font: 500 min(18cqw, 29cqh)/1.1 var(--mono);
+      text-shadow: 0 0 18px #71deff99;
+      animation: stamp 1.65s steps(14) both;
+    }
+    .rolling .confetti { display: block; pointer-events: none; }
+    .confetti i {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(6px, 1.1cqw, 16px);
+      aspect-ratio: 1.4;
+      background: #ffb492;
+      animation: burst 1.9s steps(27) var(--delay) both;
+    }
+    .confetti i:nth-child(3n) { background: #ffdfb8; }
+    .confetti i:nth-child(3n+1) { background: #cc8490; }
+    .confetti i:nth-child(2n) { aspect-ratio: .7; }
+    .rolling .salute { animation: open 550ms 1.38s steps(16) both; }
+    .rolling .land { animation: drift 8s 2s steps(60) both; }
+    .rolling img { animation: reveal .55s 1.8s steps(12) both; }
+    .rolling h3 { animation: type .75s 2.35s steps(16) both; }
+    .rolling .message p { animation: type 1.4s 3.25s steps(30) both; }
+    .rolling .signature { animation: reveal .6s 4.75s both; }
+    @keyframes stamp {
+      0% { opacity: 0; scale: .7; }
+      15%, 78% { opacity: 1; scale: 1; }
+      100% { opacity: 0; scale: 1.1; }
+    }
+    @keyframes burst {
+      0%, 9% { opacity: 0; }
+      12% { opacity: 1; }
+      48% { transform: translate(calc(var(--x) * .73), calc(-1 * var(--y))) rotate(160deg); }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--x), 58cqh) rotate(390deg); }
+    }
+    @keyframes open { from { clip-path: inset(50% 0); } to { clip-path: inset(0); } }
+    @keyframes drift { from { transform: translateX(-8%); } }
+    @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    @keyframes reveal { from { opacity: 0; } }
+  }
+</style>

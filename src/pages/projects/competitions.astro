@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout title="Competitions - Ryan Darius Lim">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h1>Competitions</h1>
+        <p>Case competitions, data visualisation and startup challenges.</p>
+      </div>
+      <div class="experience-grid">
+        <article class="experience-card">
+          <h2>Tiger Brokers x NUS WIB Case Sprint 2026</h2>
+          <p>Champion and Top Idea · April 2026</p>
+        </article>
+        <article class="experience-card">
+          <img class="company-logo" src={base + 'bofa.png'} alt="Bank of America logo" loading="lazy" />
+          <h2>BofA Global Payments Solutions Case Challenge 2025</h2>
+          <p>First runner-up · October 2025</p>
+          <p>Our team explored how traditional banks could respond to changes in the payments landscape, including a partnership strategy with fintech providers.</p>
+        </article>
+        <article class="experience-card">
+          <h2>NUS SDS Data Visualisation Competition 2024</h2>
+          <p>First runner-up · September 2024</p>
+          <p>Our team explored music data for the theme “Data Decades: 80s Hits Parade.”</p>
+          <div class="project-image"><img src={base + 'sds-winner.png'} alt="Team at the NUS SDS Data Visualisation Competition" loading="lazy" /></div>
+          <div class="project-image"><img src={base + 'nus-sds.png'} alt="Our 1980s music data visualisation" loading="lazy" /></div>
+        </article>
+        <article class="experience-card">
+          <h2>NUS Fintech Summit Hackathon 2024</h2>
+          <p>First runner-up · January 2024</p>
+          <p>Our team addressed a Northern Trust challenge about moving digital assets securely across chains.</p>
+          <div class="project-image"><img src={base + 'nus-fintech-summit-2024.png'} alt="Team holding the first runner-up award at NUS Fintech Summit" loading="lazy" /></div>
+        </article>
+        <article class="experience-card">
+          <h2>NES Ground Zero 2023</h2>
+          <p>Finalist and Best Team Synergy award · May 2023</p>
+          <p>Our team presented Jalan Journey, an edtech startup concept.</p>
+        </article>
+      </div>
+      <p><a href={base + '#projects'}>← Back to projects and competitions</a></p>
+    </div>
+  </section>
+</BaseLayout>
