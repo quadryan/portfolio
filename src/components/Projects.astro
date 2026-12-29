@@ -2,6 +2,7 @@
 import { projects } from '../data/portfolio';
 import Globe from './Globe.astro';
 import ProjectCompletion from './ProjectCompletion.astro';
+import CompetitionPreview from './CompetitionPreview.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <section id="projects" class="terminal chapter" aria-labelledby="projects-heading">
@@ -44,13 +45,16 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <dialog aria-labelledby={project.path}>
           <form method="dialog"><button aria-label="Close project">Close ×</button></form>
           <div class="brief">
-            <p class="category">{project.category}</p>
-            <h3 id={project.path}>{project.title}</h3>
-            <p>{project.detail}</p>
-            <p class="tools">{project.tools}</p>
-            {project.path === 'competitions' && <p><a href={base + 'projects/competitions/'}>Explore the competitions ↗</a></p>}
-            {'externalUrl' in project && <p><a href={project.externalUrl} target="_blank" rel="noopener noreferrer">{project.externalLabel} ↗</a></p>}
-            {'image' in project && <img loading="lazy" src={base + project.image} alt={project.alt} width={project.width} height={project.height} />}
+            {project.path === 'competitions' ? <CompetitionPreview /> : (
+              <>
+                <p class="category">{project.category}</p>
+                <h3 id={project.path}>{project.title}</h3>
+                <p>{project.detail}</p>
+                <p class="tools">{project.tools}</p>
+                {'externalUrl' in project && <p><a href={project.externalUrl} target="_blank" rel="noopener noreferrer">{project.externalLabel} ↗</a></p>}
+                {'image' in project && <img loading="lazy" src={base + project.image} alt={project.alt} width={project.width} height={project.height} />}
+              </>
+            )}
           </div>
         </dialog>
       </article>

@@ -50,6 +50,62 @@ export const records = [
   },
 ];
 
+// Both the terminal preview and the full competitions page use this list.
+// Images are relative to public/. The first photo is the gallery cover.
+export const competitions = [
+  {
+    title: 'Tiger Brokers × NUS WIB Ignite Case Sprint',
+    date: 'April 2026',
+    result: 'Champions & Top Idea',
+    logo: 'competitions/tiger-brokers.png',
+    description: 'Our team, The Girls, explored how Tiger Brokers could reach women new to investing and keep them engaged after their first trade.',
+    photos: [
+      { src: 'competitions/ignite-team.jpg', alt: 'Our team receiving the Champions and Top Idea prizes at the Ignite Case Sprint' },
+      { src: 'competitions/ignite-champions.jpg', alt: 'Ignite Case Sprint Champions certificate' },
+      { src: 'competitions/ignite-top-idea.jpg', alt: 'Ignite Case Sprint Top Idea certificate' },
+    ],
+  },
+  {
+    title: 'Bank of America Global Payments Solutions Case Challenge',
+    date: 'October 2025',
+    result: 'First runner-up',
+    logo: 'bofa.png',
+    description: 'We explored how traditional banks could work with fintech providers to respond to changes in the payments market.',
+    photos: [
+      { src: 'competitions/bofa-team.jpg', alt: 'Our case challenge team at Bank of America' },
+    ],
+  },
+  {
+    title: 'NUS SDS Data Visualisation Competition',
+    date: 'September 2024',
+    result: 'First runner-up',
+    description: 'For “Data Decades: 80s Hits Parade”, we had two hours to visualise how tempo and danceability related to the popularity of songs from the 1980s.',
+    photos: [
+      { src: 'sds-winner.png', alt: 'Our team at the NUS SDS Data Visualisation Competition' },
+      { src: 'nus-sds.png', alt: 'Our Data Decades visualisation of 1980s hits' },
+    ],
+  },
+  {
+    title: 'NUS Fintech Summit Hackathon',
+    date: 'January 2024',
+    result: 'First runner-up',
+    description: 'Northern Trust challenged us to find a secure way for financial institutions to move digital assets between blockchains.',
+    photos: [
+      { src: 'nus-fintech-summit-2024.png', alt: 'Our team holding the first runner-up award at the NUS Fintech Summit' },
+    ],
+  },
+  {
+    title: 'NES Ground Zero',
+    date: 'May 2023',
+    result: 'Finalist & Best Team Synergy',
+    description: 'We pitched Jalan Journey, an education technology startup focused on making education more accessible.',
+    photos: [
+      { src: 'jj-me.png', alt: 'Presenting Jalan Journey at NES Ground Zero' },
+      { src: 'team-jj.png', alt: 'The Jalan Journey team' },
+    ],
+  },
+];
+
 export const projects = [
   {
     title: 'Kleep AI website',
@@ -68,13 +124,7 @@ export const projects = [
   {
     title: 'Competitions',
     category: 'Case competitions & data visualisation',
-    image: 'sds-winner.png',
-    width: 1280,
-    height: 960,
-    alt: 'NUS Statistics and Data Science Society competition award',
     copy: 'Solving business, fintech and data challenges with a team.',
-    detail: 'Highlights include champion and top idea at the Tiger Brokers x NUS WIB Case Sprint 2026; first runner-up at the BofA Global Payments Solutions Case Challenge 2025, NUS SDS Data Visualisation Competition 2024 and NUS Fintech Summit Hackathon 2024; and finalist with a Best Team Synergy award at NES Ground Zero 2023.',
-    tools: 'Strategy, teamwork, data visualisation',
     path: 'competitions',
   },
   {
