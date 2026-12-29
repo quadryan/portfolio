@@ -1,0 +1,59 @@
+---
+import type { competitions } from '../data/portfolio';
+interface Props {
+  entry: (typeof competitions)[number];
+}
+const { entry } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const [cover] = entry.photos;
+---
+{cover && (
+  <figure class="gallery" aria-label={entry.title + ' photos'}>
+    <a class="photo" href={base + cover.src} target="_blank" rel="noopener" title="Open full image">
+      <img loading="lazy" src={base + cover.src} alt={cover.alt} />
+      <span aria-hidden="true">↗</span>
+    </a>
+    {entry.photos.length > 1 && (
+      <div class="thumbs">
+        {entry.photos.map((photo, i) => (
+          <a href={base + photo.src} aria-current={i === 0 ? 'true' : 'false'} title={photo.alt}>
+            <img src={base + photo.src} loading="lazy" alt={photo.alt} />
+          </a>
+        ))}
+        <output aria-live="polite">1 / {entry.photos.length}</output>
+      </div>
+    )}
+  </figure>
+)}
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('.gallery')) {
+    const main = gallery.querySelector<HTMLAnchorElement>('.photo')!;
+    const image = main.querySelector('img')!;
+    const thumbs = gallery.querySelectorAll<HTMLAnchorElement>('.thumbs a');
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        main.href = image.src = thumb.href;
+        image.alt = thumb.querySelector('img')!.alt;
+        thumbs.forEach(item => item.setAttribute('aria-current', String(item === thumb)));
+        gallery.querySelector('output')!.textContent = (index + 1) + ' / ' + thumbs.length;
+      });
+    });
+  }
+</script>
+<style>
+  .gallery { margin: 0 auto; width: min(100%, 480px); }
+  .photo { display: block; position: relative; aspect-ratio: 4/3; background: #04131e; }
+  .gallery img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; }
+  .photo span {
+    position: absolute; right: 8px; bottom: 8px; background: #001523ce;
+    padding: 5px 9px; color: white; font: 18px var(--mono);
+  }
+  .photo:hover span { background: var(--cyan); color: var(--screen); }
+  .thumbs { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
+  .thumbs a { width: min(21%, 72px); min-height: 44px; aspect-ratio: 4/3; opacity: .7; }
+  .thumbs a[aria-current="true"], .thumbs a:hover { outline: 2px solid; outline-offset: 2px; opacity: 1; }
+  .thumbs img { object-fit: cover; }
+  output { margin-left: auto; font: 13px var(--mono); white-space: nowrap; }
+</style>

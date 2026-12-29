@@ -229,7 +229,7 @@ dialog button { padding: 6px; font-family: var(--mono); }
 .brief { padding: clamp(22px, 4vw, 46px); }
 .brief h3 { margin: 14px 0 22px; }
 .brief .category, .brief .tools { font-size: 13px; }
-.brief img { display: block; width: 100%; height: auto; margin-top: 28px; }
+.brief > img { display: block; width: 100%; height: auto; margin-top: 28px; }
 footer { justify-content: space-between; gap: 30px; }
 .links { gap: clamp(10px, 2vw, 18px); flex-wrap: wrap; }
 .links a {

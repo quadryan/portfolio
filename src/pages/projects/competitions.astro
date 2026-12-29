@@ -1,46 +1,76 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
----
+import Globe from '../../components/Globe.astro';
+import CompetitionGallery from '../../components/CompetitionGallery.astro';
+import { competitions } from '../../data/portfolio';
+import '../../styles/office.css';
 
-<BaseLayout title="Competitions - Ryan Darius Lim">
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h1>Competitions</h1>
-        <p>Case competitions, data visualisation and startup challenges.</p>
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const number = (n: number) => String(n).padStart(2, '0');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Competitions — Ryan Darius Lim</title>
+    <meta name="description" content="Ryan Darius Lim’s competition results, team photos and presentations in finance, technology and data visualisation." />
+  </head>
+  <body id="top">
+    <header class="mast">
+      <a class="brand" href={base}><Globe />Ryan Darius Lim</a>
+      <a class="back" href={base + '#projects'}>← <span>Back to </span>projects</a>
+    </header>
+    <main class="chapter terminal">
+      <div class="terminal-bar">
+        <span>Project archive</span>
+        <span>{number(competitions.length)} records</span>
       </div>
-      <div class="experience-grid">
-        <article class="experience-card">
-          <h2>Tiger Brokers x NUS WIB Case Sprint 2026</h2>
-          <p>Champion and Top Idea · April 2026</p>
+      <h1>Competitions</h1>
+      {competitions.map((entry, i) => (
+        <article>
+          <div class="record">
+            <div class="date">{number(i + 1)} / {entry.date}</div>
+            {entry.logo && <img class="logo" src={base + entry.logo} alt="" />}
+            <h2>{entry.title}</h2>
+            <p class="result">{entry.result}</p>
+            <p>{entry.description}</p>
+          </div>
+          <CompetitionGallery entry={entry} />
         </article>
-        <article class="experience-card">
-          <img class="company-logo" src={base + 'bofa.png'} alt="Bank of America logo" loading="lazy" />
-          <h2>BofA Global Payments Solutions Case Challenge 2025</h2>
-          <p>First runner-up · October 2025</p>
-          <p>Our team explored how traditional banks could respond to changes in the payments landscape, including a partnership strategy with fintech providers.</p>
-        </article>
-        <article class="experience-card">
-          <h2>NUS SDS Data Visualisation Competition 2024</h2>
-          <p>First runner-up · September 2024</p>
-          <p>Our team explored music data for the theme “Data Decades: 80s Hits Parade.”</p>
-          <div class="project-image"><img src={base + 'sds-winner.png'} alt="Team at the NUS SDS Data Visualisation Competition" loading="lazy" /></div>
-          <div class="project-image"><img src={base + 'nus-sds.png'} alt="Our 1980s music data visualisation" loading="lazy" /></div>
-        </article>
-        <article class="experience-card">
-          <h2>NUS Fintech Summit Hackathon 2024</h2>
-          <p>First runner-up · January 2024</p>
-          <p>Our team addressed a Northern Trust challenge about moving digital assets securely across chains.</p>
-          <div class="project-image"><img src={base + 'nus-fintech-summit-2024.png'} alt="Team holding the first runner-up award at NUS Fintech Summit" loading="lazy" /></div>
-        </article>
-        <article class="experience-card">
-          <h2>NES Ground Zero 2023</h2>
-          <p>Finalist and Best Team Synergy award · May 2023</p>
-          <p>Our team presented Jalan Journey, an edtech startup concept.</p>
-        </article>
+      ))}
+      <div class="return">
+        <a href={base + '#projects'}>← Back to projects</a>
+        <a href="#top">Back to top ↑</a>
       </div>
-      <p><a href={base + '#projects'}>← Back to projects and competitions</a></p>
-    </div>
-  </section>
-</BaseLayout>
+    </main>
+  </body>
+</html>
+
+<style>
+  .back, .return { font: 14px var(--mono); }
+  .back:hover, .return a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .terminal { padding-block: clamp(28px, 3.5vw, 60px); background: var(--screen); }
+  .terminal-bar { border-block: 3px double; }
+  h1 { font-size: clamp(43px, 7vw, 96px); margin-block: .45em .55em; }
+  article {
+    display: grid; grid-template-columns: 1fr min(46%, 480px);
+    align-items: start; gap: 6vw; padding-block: clamp(28px, 4vw, 70px);
+    border-top: 1px solid #9eefff66;
+  }
+  .record { max-width: 550px; }
+  .date { font: 14px var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+  .logo { display: block; width: 162px; max-height: 72px; object-fit: contain; background: white; padding: 6px 10px; border-radius: 3px; margin-top: 25px; }
+  h2 { font-size: clamp(32px, 3.6vw, 54px); letter-spacing: -.035em; margin-block: 22px 16px; color: #d6f8ff; text-wrap: balance; }
+  .record p { color: #c3e1e8; }
+  .record .result { font: 500 clamp(15px, 1.4vw, 20px)/1.4 var(--mono); color: var(--cyan); }
+  .return { display: flex; justify-content: space-between; border-top: 3px double; padding-block: 24px; }
+  @media (max-width: 740px) {
+    article { grid-template-columns: 1fr; gap: 24px; }
+    .record { max-width: none; }
+    .back, .return, .terminal-bar, .date { font-size: 12px; }
+    .back span { display: none; }
+    .back { text-transform: capitalize; padding-block: 14px; }
+    .logo { width: 134px; margin-top: 18px; }
+    h2 { margin-block: 16px 12px; }
+  }
+</style>
